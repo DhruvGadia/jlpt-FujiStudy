@@ -2,6 +2,8 @@
 
 A beginner’s JLPT N5 study planner that fits around classes and deadlines.
 
+**[Open FujiStudy on GitHub Pages](https://dhruvgadia.github.io/jlpt/)**
+
 ![Moonlit gate and Mount Fuji](dist/prints/moon-hd.jpg)
 
 ## Run locally
