@@ -1,0 +1,285 @@
+/* Indigo surfaces and warm highlights sampled from the four prints. */
+:root{
+ --display:Georgia,"Yu Mincho","Hiragino Mincho ProN","Times New Roman",serif;
+ --radius:1rem;
+}
+#sidebar{background:var(--rail-bg)}
+.card,.kana-stage,.kana-guide,dialog{background:var(--surface)}
+.brand,h1,h2,.exam strong,.tile strong,.kana-area h2{
+ font-family:var(--display);
+ letter-spacing:-.028em;
+ font-weight:700;
+}
+.brand,.brand b{font-weight:700}
+.brand{font-size:1.63rem;letter-spacing:-.05em}
+.brand img{width:2.45rem}
+h1{font-size:clamp(1.7rem,2.2vw,2.06rem)}
+h2{font-size:1.35rem}
+.card,.exam,.tile{border-radius:var(--radius)}
+.primary,.secondary,.danger,.day,.typeicon,nav a,.settings{border-radius:.57rem}
+.quick-settings{display:none;place-items:center;color:var(--ink);border:1px solid var(--edge);border-radius:50%;width:2.25rem;height:2.25rem;background:var(--surface)}
+.quick-settings:hover{background:var(--tint)}
+.streak{color:var(--deep);font-weight:800}
+#header .date{font-variant-numeric:tabular-nums}
+:focus-visible{outline-offset:.18rem}
+.box{border-width:1.5px;border-radius:.32rem}
+.day{padding-block:.7rem}
+.week-nav .ib{width:1.92rem;height:1.92rem}
+.weekcard{justify-content:flex-start}
+.weekcard .goal{margin-block:auto}
+.task-label{padding-block:.65rem}
+.task .ib{color:var(--muted)}
+.pill{font-weight:750}
+.bar{height:.42rem}
+.kana-cell:is(.kana-state-1,.kana-state-2){position:relative}
+.kana-cell:is(.kana-state-1,.kana-state-2)::after{
+ content:"";position:absolute;top:.4rem;right:.4rem;background:currentColor;border-radius:50%;width:.36rem;height:.36rem
+}
+.kana-cell.kana-state-2::after{
+ background:transparent;border:solid currentColor;border-width:0 2px 2px 0;border-radius:0;height:.5rem;width:.23rem;transform:rotate(45deg)
+}
+
+/* Small cards display the original prints. Trim just the scan margins and
+   orient the first scan upright without resampling the original files. */
+.print{
+ container-type:size;
+ position:absolute;
+ inset:0;
+ display:block;
+ overflow:hidden;
+ pointer-events:none;
+}
+.print img{
+ position:absolute;
+ display:block;
+ top:var(--anchor,50%);
+ left:50%;
+ width:max(var(--bleed,108cqw),var(--ratio,79cqh));
+ height:auto;
+ max-width:none;
+ transform:translate(-50%,calc(0% - var(--anchor,50%)));
+}
+.tile .print-moon img{
+ width:max(106cqh,59cqw);
+ top:50%;
+ transform:translate(-50%,-50%) rotate(90deg)
+}
+.print-cranes{--ratio:83cqh;--bleed:113cqw;--anchor:48%}
+.print-pagoda{--ratio:80cqh;--anchor:43%}
+.print-autumn{--ratio:72cqh;--anchor:42%}
+.cover{
+ --night:#102838;
+ border:1px solid var(--edge);
+ position:relative;
+ isolation:isolate;
+ display:flex;
+ align-items:center;
+ min-height:clamp(15rem,19.25vw,18.75rem);
+ border-radius:var(--radius);
+ overflow:hidden;
+ color:#fffaee;
+ background:var(--night);
+ transition:background-color .65s;
+}
+.cover[data-scene=cranes]{--night:#581f1b}
+.cover[data-scene=pagoda]{--night:#542721}
+.cover[data-scene=autumn]{--night:#1d3339}
+.scenery{
+ position:absolute;
+ inset:0 0 0 auto;
+ width:57%;
+ z-index:-2;
+ mask-image:linear-gradient(to right,transparent,#000 12%);
+}
+.scenery .print{opacity:0;transition:opacity .6s ease}
+.scenery .scene-current{opacity:1}
+/* The larger versions are already upright. Native object-fit avoids a
+   second resize and any permanent transform on print details. */
+.scenery .print img{
+ inset:0;width:100%;height:100%;transform:none;object-fit:cover;
+ object-position:50% var(--anchor,50%);
+}
+.scenery .print-moon{--anchor:22%}
+.scenery .print-pagoda{--anchor:32%}
+.scenery .print-autumn{--anchor:18%}
+.scenery .print-cranes{--anchor:48%}
+.cover-copy{
+ padding:clamp(1.7rem,3vw,3.5rem);
+ width:51%;
+ overflow-wrap:anywhere;
+}
+.cover h2{
+ display:block;
+ color:#fff8ea;
+ font-size:clamp(2.6rem,3.85vw,4.2rem);
+ font-weight:normal;
+ letter-spacing:-.045em;
+ line-height:1.1;
+ text-shadow:0 1px 7px #101d2138;
+}
+.cover p{
+ margin:.72rem 0 1.7rem;
+ font-size:clamp(1rem,1.2vw,1.1rem);
+ color:#faf5eb;
+ font-weight:500;
+ text-wrap:pretty;
+}
+.cover b{font-weight:800;color:#ffdc9c}
+.cover .row{gap:.85rem;flex-wrap:wrap}
+.cover .primary,.cover .secondary{min-height:2.9rem;padding:.73rem 1.2rem}
+.cover .primary{background:var(--primary);border-color:transparent;box-shadow:0 4px 12px #07151e21}
+.cover .primary:hover{background:var(--bright)}
+.cover .secondary{border-color:#f9f4dd87;color:#fffbf4;background:#fffbf40b}
+.cover .secondary:hover{background:#fffbf423}
+.cover :focus-visible{outline-color:#ffdda6}
+.print-picker{
+ display:flex;
+ align-items:center;
+ position:absolute;
+ bottom:.75rem;right:1rem;
+ border-radius:2rem;
+ background:#0c1823c9;
+ padding-inline:.3rem;
+}
+.print-picker button{
+ display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;
+}
+.print-picker button::after{
+ content:"";display:block;background:#fff9ebad;width:.44rem;height:.44rem;border-radius:1rem;transition:width .25s,background-color .25s;
+}
+.print-picker button[aria-pressed=true]::after{width:1.38rem;background:#fff9ed}
+.print-picker button:hover::after{background:#ffe4a5}
+.exam{background:#742c23;min-height:clamp(10.5rem,21vh,13rem);padding:1.02rem 1.1rem;gap:.08rem}
+.exam .print{z-index:-2;--anchor:35%}
+.exam::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(160deg,#52170fe3 0%,#5c211ca8 38%,transparent 70%)
+}
+.exam strong{color:#ffedda;font-size:1.52rem;line-height:1.2}
+.exam-label{letter-spacing:.13em;font-weight:850;color:#ffe0ae;margin-bottom:.22rem;font-size:.84rem}
+.exam>span:last-child{font-size:.9rem}
+.exam .print,.tile .print{transition:scale .55s ease}
+.exam:hover .print,.tile:hover .print{scale:1.055}
+.tile{
+ isolation:isolate;
+ overflow:hidden;
+ padding:1.33rem 1.2rem;
+ border:1px solid var(--edge);
+ box-shadow:var(--shadow);
+ background:var(--stock);
+}
+.tile[data-id=h]{--stock:#31252a;--track:#584045;--tone:#ff9e89}
+.tile[data-id=k]{--stock:#182e40;--track:#36516a;--tone:#96cef7}
+.tile[data-id=v]{--stock:#163133;--track:#305253;--tone:#7fdac2}
+.tile[data-id=g]{--stock:#352622;--track:#5c4538;--tone:#f6ba76}
+.tile .print{
+ z-index:-1;
+ width:40%;
+ left:auto;
+ border-left:1px solid #ffffff19;
+}
+.tile .print-moon img{left:43%;top:51%}
+.tile .print-pagoda{--anchor:38%}
+.tile .print-cranes{--anchor:49%}
+.tile .print-autumn{--anchor:45%}
+.tile strong{font-size:clamp(1.15rem,1.44vw,1.35rem)}
+.tile-count{color:var(--muted)}
+.tile .bar{margin-top:1.16rem;width:53%;height:.35rem}
+.tile:hover{box-shadow:0 5px 18px #44322016}
+
+@keyframes ink-arrival{from{opacity:0;transform:translateY(.6rem)}to{opacity:1;transform:none}}
+@keyframes open-print{from{opacity:.45}to{opacity:1}}
+@keyframes check-off{0%{transform:scale(.68)}55%{transform:scale(1.17)}100%{transform:scale(1)}}
+@keyframes grow-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .cover.enter .scene-current{animation:open-print .58s ease-out}
+ .cover.enter .cover-copy{animation:ink-arrival .55s ease-out both}
+ .cover.enter+.dashgrid .card,.cover.enter~.progress-section{animation:ink-arrival .5s ease-out .1s both}
+ .cover.enter+.dashgrid .weekcard{animation-delay:.16s}
+ .cover.enter~.progress-section{animation-delay:.2s}
+ .cover.enter~* .bar i{animation:grow-progress .7s ease-out .25s both;transform-origin:left}
+ .example:not([hidden]),dialog[open]{animation:ink-arrival .2s ease-out}
+ .box.just-checked,.day.just-picked{animation:check-off .3s ease-out}
+ .day:hover{transform:translateY(-2px)}
+ .primary:active,.secondary:active,.tile:active{transform:scale(.98)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media(max-height:780px){
+ .exam{min-height:8.9rem;padding:.75rem .9rem}
+ .exam strong{font-size:1.3rem}
+}
+@media(max-width:1240px){
+ .cover-copy{padding:1.9rem;width:50%}
+ .cover .row{gap:.65rem}
+ .cover .primary,.cover .secondary{padding-inline:1rem}
+ .tile{padding:1.18rem .92rem}
+ .tile .print{width:38%}
+}
+@media(max-width:1110px){.quick-settings{display:grid}}
+@media(max-width:885px){
+ .cover{min-height:14rem}
+ .cover-copy{padding:1.6rem;width:55%}
+ .cover .primary,.cover .secondary{padding-inline:.84rem}
+ .cover p{max-width:19rem;margin-bottom:1.25rem}
+ .cover .row{gap:.52rem}
+ .scenery{width:54%;mask-image:linear-gradient(90deg,transparent,#000 14%)}
+ .tile{padding:1.2rem}
+ .tile .print{width:43%}
+}
+@media(max-width:720px){
+ .cover{min-height:0}
+ .cover-copy{padding:1.4rem;width:59%}
+ .cover h2{font-size:2.19rem}
+ .cover p{font-size:.97rem}
+ .cover .primary,.cover .secondary{padding:.65rem .73rem;font-size:.9rem;min-height:2.6rem}
+ .streak{font-size:.88rem}
+ h1{font-size:1.53rem}
+ h2,.progress-section h2{font-size:1.2rem}
+ .tile .print{width:41%}
+ .week-nav .ib{width:1.7rem}
+}
+@media(max-width:610px){
+ .cover{display:grid;grid-template-columns:minmax(0,1fr)}
+ .cover::before{display:none}
+ .scenery{
+  position:relative;inset:auto;grid-area:1/1;
+  width:100%;
+  aspect-ratio:2.15;
+  mask-image:none;
+ }
+ .cover-copy{
+  width:100%;grid-area:2/1;
+  padding:1rem 1.2rem 1.25rem;
+  margin-top:0
+ }
+ .cover h2{font-size:clamp(1.95rem,7.4vw,2.4rem)}
+ .cover p{max-width:none;font-size:.94rem;margin:.36rem 0 1.02rem}
+ .cover .row{gap:.6rem}
+ .cover .primary,.cover .secondary{padding-inline:.65rem;flex:1 1 auto;gap:.35rem}
+ .print-picker{position:relative;grid-area:1/1;inset:auto;place-self:end;margin:0 .65rem .5rem 0}
+ .print-picker button{width:1.9rem}
+ .tile{padding:1rem .79rem}
+ .tile strong{font-size:1.08rem}
+ .tile-count{font-size:.83rem}
+ .tile .bar{width:60%;margin-top:1rem}
+ .tile .print{width:36%}
+ .tile .print-moon img{left:36%}
+}
+@media(max-width:420px){
+ .tile .print{width:33%}
+ .tile[data-id=v] .print{width:29%}
+ .tile[data-id=v] .tile-count{font-size:.79rem}
+ .range{font-size:.875rem}
+ .weekcard h2{font-size:1.13rem;gap:.35rem}
+ .weekcard>.row .gap{gap:.3rem}
+}
+@media(max-width:365px){
+ .cover-copy{padding:1rem .8rem}
+ .cover .primary,.cover .secondary{padding:.59rem .52rem;font-size:.87rem}
+ .tile strong{font-size:1.04rem}
+ .tile .print{width:32%}
+ .tile[data-id=v] .print{width:27%}
+ .tile{padding:.9rem .6rem}
+}
