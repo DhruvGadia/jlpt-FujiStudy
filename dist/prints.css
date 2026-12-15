@@ -3,7 +3,48 @@
  --display:Georgia,"Yu Mincho","Hiragino Mincho ProN","Times New Roman",serif;
  --radius:1rem;
 }
-#sidebar{background:var(--rail-bg)}
+/* Static washes stay on the paper behind the interface. The woodblock
+   fragments are cropped at the edges. Only the paper grain repeats. */
+main{
+ --swell-width:clamp(38rem,70%,68rem);
+ --swell-left:clamp(5rem,9vw,8rem);
+ min-height:100vh;
+ min-height:100dvh;
+ background:
+   url(prints/washi.svg) repeat,
+   url(prints/swell.svg) var(--swell-left) top / var(--swell-width) auto no-repeat,
+   radial-gradient(ellipse 75% 70% at 5% 0%,#1a3e4b52,transparent),
+   radial-gradient(ellipse 58% 45% at 100% 100%,#22415847,transparent),
+   var(--bg);
+ position:relative;
+ isolation:isolate;
+}
+main::before{
+ content:"";
+ position:absolute;
+ inset:auto 0 0 auto;
+ width:min(84%,36rem);
+ aspect-ratio:396/160;
+ background:url(prints/seigaiha.svg) bottom right / contain no-repeat;
+ opacity:.54;
+ pointer-events:none;
+ z-index:-1;
+}
+#sidebar{
+ background:
+   url(prints/washi.svg) repeat,
+   url(prints/seigaiha.svg) right bottom / 115% auto no-repeat local,
+   var(--rail-bg);
+}
+@media(max-width:690px){
+ main{
+   --swell-width:clamp(24rem,104vw,38rem);
+   --swell-left:clamp(3.5rem,19vw,5rem);
+ }
+}
+@media(forced-colors:active),(prefers-contrast:more),print{
+ main,#sidebar,main::before{background-image:none}
+}
 .card,.kana-stage,.kana-guide,dialog{background:var(--surface)}
 .brand,h1,h2,.exam strong,.tile strong,.kana-area h2{
  font-family:var(--display);

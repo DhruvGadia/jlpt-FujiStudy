@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="246" viewBox="0 0 680 246">
+  <defs>
+    <radialGradient id="fade" cx=".42" cy=".05" r=".42" gradientTransform="matrix(1 0 0 1.75 0 -.04)">
+      <stop stop-color="white"/>
+      <stop offset=".32" stop-color="white" stop-opacity=".7"/>
+      <stop offset=".67" stop-color="white" stop-opacity=".23"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="edge">
+      <rect width="680" height="246" fill="url(#fade)"/>
+    </mask>
+    <filter id="cut" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".07 .105" numOctaves="3" seed="2" result="block"/>
+      <feDisplacementMap in="SourceGraphic" in2="block" scale="3" xChannelSelector="G" yChannelSelector="R" result="line"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".5 .66" seed="11" numOctaves="3"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -.29"/>
+      <feComposite in="line" operator="in"/>
+    </filter>
+  </defs>
+  <g mask="url(#edge)" opacity=".2">
+    <g filter="url(#cut)">
+      <!-- A low tide line receding behind the crest. -->
+      <path fill="#355c72" d="M-25 110C79 104 138 28 195 17Q218 8 246 12C212 30 280 106 399 93S565 1 707 21V260H-25Z"/>
+      <path fill="#18384e" d="M-30 134C115 109 184-9 219 31C162 41 323 210 551 66L741 2V261H-30Z"/>
+      <g fill="none" stroke="#68969c" stroke-width="1.3">
+        <path d="M273 57C412 155 540-2 700 12M303 76C448 139 547-1 687 29"/>
+        <path d="M229 24C234 70 349 145 492 83S643 35 707 35" stroke-width="3"/>
+        <path d="M417 110C523 94 592 23 705 42M372 119C490 127 587 16 695 55M520 94Q615 40 684 56"/>
+      </g>
+      <!-- Curves open out towards the foot of the wave. -->
+      <path fill="#4f8187" d="M-18 122C141 69 151-21 236 10C177 5 170 67 100 101Q25 138-18 135Z"/>
+      <path fill="#598192" d="M-32 163C123 127 154 49 195 32C156 68 179 103 58 145C171 124 195 49 201 37C179 156 27 135-32 220Z"/>
+      <path fill="#081323" d="M220 27C208 61 253 154 410 126C276 166 167 106 220 27Z"/>
+      <g fill="none" stroke="#8baba9" stroke-linecap="round">
+        <path d="M-30 104C71 84 143 13 184 6Q210-1 226 4M-29 109C86 85 135 23 194 8" stroke-width="1.5"/>
+        <path d="M-27 121C99 81 142 25 183 17M32 118C117 82 152 26 199 19M-12 140C91 114 156 31 178 30"/>
+        <path d="M45 128C115 102 151 52 176 40M-10 158C90 120 154 84 174 48" stroke-width="1.8"/>
+        <path d="M78 135Q140 108 159 77M70 137C137 118 159 82 179 53M101 136C168 101 174 66 182 51"/>
+        <path d="M14 189C149 135 182 111 199 68M27 196C166 133 172 139 201 81M91 176C151 149 180 141 202 99"/>
+        <path d="M215 31C193 88 273 154 390 133M211 35C189 107 291 155 363 142M205 51Q204 114 280 136"/>
+        <path d="M223 31C227 71 294 113 361 111M243 58Q291 109 379 107" stroke-width="2"/>
+      </g>
+      <!-- A broken edge of pale pigment and a few flecks of spray. -->
+      <path fill="#a1b8ae" d="M79 72C111 54 125 25 144 27Q150 12 162 16Q161 9 172 9Q170 5 165 7Q176-4 190 1Q194-7 212-5C227-11 245-4 246 1Q266-3 271 9C282 5 288 16 285 20C279 12 272 17 274 21Q294 20 296 35Q290 27 286 30C295 40 281 35 282 45Q274 41 279 35C277 27 264 27 268 37C259 33 263 27 258 24Q249 21 249 29C241 27 249 19 241 20Q232 21 238 29C230 27 230 24 229 21Q214 24 229 40Q217 41 214 30Q207 28 207 42Q199 35 205 27C193 25 188 36 193 48Q185 46 184 37Q170 40 168 55Q165 49 168 42Q153 45 149 58Q147 52 150 47Q137 48 127 61Q128 55 132 52Q123 53 115 61L118 54Z"/>
+      <path fill="#27445a" d="M136 43Q144 29 157 33C160 21 170 25 175 20Q180 13 187 18C190 6 202 18 209 10Q220 5 228 12C234 7 241 10 247 14Q256 10 262 19Q255 15 248 19Q244 11 233 18Q219 11 205 23Q195 17 184 28Q172 24 165 36Q152 31 136 43Z"/>
+      <path fill="#86a8a8" d="M281 5Q302 3 306 17Q310 11 316 16Q309 17 309 28C300 24 308 14 296 14Q288 14 281 5ZM258 42Q265 37 269 43Q262 42 264 49Z"/>
+      <g fill="#c8b99f">
+        <path d="M214 4Q230-3 243 6Q255 2 263 10Q253 6 242 10Q232 2 214 4M292 22Q310 29 302 40Q304 30 292 22"/>
+        <circle cx="304" cy="5" r="1.7"/><circle cx="318" cy="9" r="1.1"/>
+        <circle cx="312" cy="37" r="1.7"/><circle cx="295" cy="48" r="1.3"/>
+        <circle cx="331" cy="24" r="1.5"/><circle cx="324" cy="22" r=".8"/>
+        <circle cx="251" cy="37" r="1.8"/><circle cx="256" cy="33" r="1"/>
+        <circle cx="196" cy="54" r="1.3"/><circle cx="188" cy="58" r="1.1"/>
+      </g>
+      <path fill="#42727e" d="M-25 228C49 176 125 163 185 146C276 109 287 119 347 131C439 154 492 139 553 114C369 226 335 105 223 166L-25 253Z"/>
+    </g>
+  </g>
+</svg>
